@@ -182,6 +182,7 @@ p{margin:0 0 1rem}
 .facts b{display:block;font:400 .78rem/1.4 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 figure{margin:1.5rem 0}
 figure img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--rule)}
+figure.chart img{background:#fff;display:block}
 figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem}
 .nodes{list-style:none;padding:0;margin:0}
 .nodes li{padding:.55rem 0;border-bottom:1px solid var(--rule)}
