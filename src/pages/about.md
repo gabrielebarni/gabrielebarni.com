@@ -1,18 +1,16 @@
 ---
 title: About
-description: "Gabriele Barni: Senior Director HR at Lonza, from Milan, based near Basel. On people, work and AI."
+description: "Gabriele Barni: Senior Director HR, from Milan, based near Basel. On people, work, AI and the tools behind them."
 ---
 
-I started in cybersecurity and Linux. While studying, I founded several Linux user groups. My first jobs were in IT, in Milan and then at one of the first cloud sync startups in Silicon Valley. At Pfizer in Berlin and Rome I worked as an IT business analyst, bringing HR systems together after M&A. That was my first step into pharma, and where technology and HR met for me. I’ve worked at that crossing ever since.
+I lead HR across several sites and functions in a biologics business, and I live near Basel. The purpose is close at hand: helping make the medicines patients around the world need.
 
-In 2013 I moved fully into HR business partnering. Since then I’ve worked in Italy, the UK, the US, Germany, the Netherlands and Switzerland, and on hundreds of HR projects across more than 30 countries. Every country brings its own rules, its own culture of work and its own sense of what a fair decision looks like. What holds across all of them: people decisions work when they’re clear, owned and explained.
+I came to HR through technology. My first jobs were in IT, in Milan and then at a startup in San Francisco. At Pfizer in Berlin and Rome I worked as an IT business analyst, bringing HR and finance systems together after acquisitions. That was my first step into pharma, and where technology and HR met for me. I’ve worked at that crossing ever since.
 
-Today I’m in Basel, responsible for HR across several sites and functions in Lonza’s Integrated Biologics business, after about twelve years with Patheon and Thermo Fisher Scientific. The purpose is simple: helping make the medicines patients around the world need.
+I moved into HR in the early 2010s, first through systems work and then into business partnering. From 2013 I spent about twelve years with Patheon and Thermo Fisher Scientific, living and working in Italy, the UK, the US, the Netherlands, Germany and Switzerland, and working across more than 30 countries. Every country brings its own culture of work and its own sense of what a fair decision looks like.
 
-I never left the tech side. Slackware is still my Linux of choice, and I keep experimenting with open models and multi-agent setups. I’m passionate about the Future of Work and spend much of my free time exploring how AI and robotics will come together. I also help grow a Meshtastic mesh network. It keeps me honest about what AI can and can’t do in real work.
+I grew up as an expat kid between the Milan area, Heidelberg and Piedmont, and studied at the Faculty of Political Science and International Relations in Milan. I spent a lot of my youth and teenage years around Linux and cybersecurity, and Slackware is still my favourite distro. I still like to understand the tools I use from the inside. I’ve built a local network of agents that can search my own notes and documents, and I help grow a Meshtastic mesh network. Both keep me close to the practical side of the future of work, and to what these systems can and cannot actually do.
 
-I’m from Milan, married to a wonderful scientist, with two kids.
+I’m from Milan, married to a wonderful scientist, with two children.
 
 <i lang="la">Audentes Fortuna iuvat.</i>
-
-Views are my own.
