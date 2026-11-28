@@ -10,6 +10,7 @@ keywords:
   - AI agents
   - sqlite-vec
   - Ollama
+  - hybrid search
 summary: "I gave my agents access to 15 years of notes, asked for a timeline of my life ending at 85, and had a chart in under 30 seconds. The past looks like mine. The dotted years are a projection, drawn from what I actually wrote."
 legacy_id: a-timeline-of-my-life
 original_ids:
@@ -23,9 +24,9 @@ related:
 
 ## Grounded in my notes
 
-I finally gave some of them MCP access to Evernote, where I've kept 15 years of personal notes, thoughts and IDPs. They can also search the rest of my personal data through a local RAG index I built on my NAS.
+I finally gave some of them MCP access to Evernote, where I've kept 15 years of personal notes, thoughts and IDPs. They can also search the rest of my personal data, including documents on Proton Drive, through a local RAG index I built on my NAS.
 
-Every document is split into small chunks. A model running locally through Ollama turns each chunk into a vector, a numerical fingerprint of its meaning, and those vectors are stored in SQLite with sqlite-vec on the NAS. When an agent gets a question, it first looks up the passages closest in meaning and then answers from those. So it works from what I actually wrote.
+Every document is split into small chunks. A model running locally through Ollama (bge-m3) turns each chunk into a vector, a numerical fingerprint of its meaning, and those vectors are stored in SQLite with sqlite-vec, alongside a plain keyword index. When an agent gets a question, it searches both ways, by meaning and by exact words, merges the results, and answers from the most relevant passages. So it works mostly from what I actually wrote.
 
 ## Five lines
 
