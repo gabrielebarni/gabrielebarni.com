@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { RenderPlugin, HtmlBasePlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import site from "./src/_data/site.js";
+import { buildNoteGraph } from "./src/_lib/note-graph.js";
 
 /** Notes are NN-slug.md; the URL slug drops the NN- prefix. */
 const noteSlug = (fileSlug) => fileSlug.replace(/^\d+-/, "");
@@ -25,9 +26,12 @@ export default function (eleventyConfig) {
   // Curly quotes and dashes in Markdown text; raw HTML is left alone.
   eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true }));
   eleventyConfig.ignores.add("src/fragments/**");
+  eleventyConfig.ignores.add("src/_lib/**");
   eleventyConfig.ignores.add("src/assets/**"); // copied as-is, never templated
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+
+  const tagLabel = (slug) => site.tags[slug] || slug;
 
   eleventyConfig.addFilter("noteSlug", noteSlug);
   eleventyConfig.addFilter("slugify", slugify);
@@ -43,7 +47,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("fullUrl", (path) => new URL(path, site.url).href);
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
-  eleventyConfig.addFilter("tagLabel", (slug) => site.tags[slug] || slug);
+  eleventyConfig.addFilter("tagLabel", tagLabel);
   /** Resolve legacy note ids (from the old single-page site) to current note URLs. */
   const resolveNote = (notes, id) =>
     (notes || []).find((n) => noteLegacyIds(n).includes(legacyId(id))) ||
@@ -58,8 +62,12 @@ export default function (eleventyConfig) {
     }));
   eleventyConfig.addFilter("urls", (items) => (items || []).map((i) => i.url));
 
-  eleventyConfig.addCollection("notes", (api) =>
-    api.getFilteredByGlob("src/notes/*.md").filter((n) => !n.data.draft).sort((a, b) => b.date - a.date || !!b.data.featured - !!a.data.featured || a.inputPath.localeCompare(b.inputPath)));
+  const getSortedNotes = (api) =>
+    api.getFilteredByGlob("src/notes/*.md").filter((n) => !n.data.draft).sort((a, b) => b.date - a.date || !!b.data.featured - !!a.data.featured || a.inputPath.localeCompare(b.inputPath));
+
+  eleventyConfig.addCollection("notes", (api) => getSortedNotes(api));
+  eleventyConfig.addCollection("noteGraph", (api) =>
+    buildNoteGraph(getSortedNotes(api), { resolveNote, tagLabel, noteSlug }));
   /** { oldId: newUrl } for every note of the old single-page site; cut notes go to /writing/. */
   eleventyConfig.addCollection("legacyRedirects", (api) => {
     const notes = api.getFilteredByGlob("src/notes/*.md").filter((n) => !n.data.draft);
