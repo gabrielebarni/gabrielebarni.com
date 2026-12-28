@@ -1,9 +1,9 @@
 ---
 title: About
-description: "Gabriele Barni: Senior Director HR, from Milan, based near Basel. On people, work, AI and the tools behind them."
+description: "Gabriele Barni: Senior Director HR, based in Basel, at home across six countries. On people, work, AI and the tools behind them."
 ---
 
-I lead HR across several sites and functions in a biologics business, and I live near Basel. The purpose is close at hand: helping make the medicines patients around the world need.
+I lead HR across several sites and functions in a biologics business, and I live in Basel. The purpose is close at hand: helping make the medicines patients around the world need.
 
 I came to HR through technology. My first jobs were in IT, in Milan and then at a startup in San Francisco. At Pfizer in Berlin and Rome I worked as an IT business analyst, bringing HR and finance systems together after acquisitions. That was my first step into pharma, and where technology and HR met for me. I’ve worked at that crossing ever since.
 
