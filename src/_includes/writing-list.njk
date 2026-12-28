@@ -35,7 +35,7 @@
       <div>
         <h3><a href="{{ n.url }}">{{ n.data.title }}</a></h3>
         <p>{{ n.data.summary }}</p>
-        <p class="meta">{{ (n.data.tags | reject("equalto","notes") | first) | tagLabel }} · {{ n.data.readingMinutes }} min read</p>
+        <p class="meta">{{ (n.data.tags | reject("equalto","notes") | first) | tagLabel }} · {{ n.data.readingMinutes }}&nbsp;min&nbsp;read</p>
       </div>
     </div>
 {%- endmacro -%}

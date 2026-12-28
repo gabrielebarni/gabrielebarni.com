@@ -10,7 +10,7 @@ layout: layouts/base.njk
 {%- if summary %}
       <p class="lede">{{ summary }}</p>
 {%- endif %}
-      <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> · {{ readingMinutes }} min read</p>
+      <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> · {{ readingMinutes }}&nbsp;min&nbsp;read</p>
     </header>
     <div class="prose">
       {{ content | safe }}
