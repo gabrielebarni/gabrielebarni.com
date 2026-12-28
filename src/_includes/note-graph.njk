@@ -1,0 +1,69 @@
+{%- set g = collections.noteGraph -%}
+{%- if g and g.nodeCount %}
+{%- set firstNode = g.nodes[0] -%}
+<section class="graph-band" aria-labelledby="graph-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="graph-heading">Zettelkasten graph</h2>
+      <p class="section-meta">{{ g.nodeCount }} notes · {{ g.edgeCount }} links · hover or tap to inspect · click to open</p>
+    </div>
+
+    <div class="graph-frame" data-note-graph>
+      <div class="graph-bar" aria-hidden="true">
+        <span class="graph-bar-id">MAP // {{ g.nodeCount }} NODES · {{ g.edgeCount }} EDGES</span>
+        <span class="graph-legend">
+          <span><i class="dot dot-accent"></i>newest / active</span>
+          <span><i class="dot dot-hub"></i>hub</span>
+          <span><i class="dot dot-node"></i>note</span>
+        </span>
+      </div>
+
+      <div class="graph-stage">
+        <svg viewBox="0 0 {{ g.width }} {{ g.height }}" role="img" aria-label="Interactive link graph of {{ g.nodeCount }} Zettelkasten notes and {{ g.edgeCount }} connections">
+          <defs>
+            <pattern id="graph-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="12" cy="12" r="0.85" fill="#2f3549" opacity="0.65" />
+            </pattern>
+          </defs>
+          <rect class="graph-bg" width="{{ g.width }}" height="{{ g.height }}" fill="url(#graph-grid)" />
+
+          <g class="graph-edges" aria-hidden="true">
+          {%- for e in g.edges %}
+            {%- set na = g.nodes[e.a] -%}
+            {%- set nb = g.nodes[e.b] -%}
+            <line class="graph-edge" data-a="{{ e.a }}" data-b="{{ e.b }}" x1="{{ na.x }}" y1="{{ na.y }}" x2="{{ nb.x }}" y2="{{ nb.y }}" />
+          {%- endfor %}
+          </g>
+
+          <g class="graph-nodes">
+          {%- for n in g.nodes %}
+            <a class="graph-node{% if n.isNewest %} is-newest{% endif %}{% if n.degree >= 5 %} is-hub{% endif %}"
+               href="{{ n.url }}"
+               data-idx="{{ n.index }}"
+               aria-label="Note #{{ n.number }}: {{ n.title }} ({{ n.topic }}, {{ n.degree }} links)">
+              <circle class="node-hit" cx="{{ n.x }}" cy="{{ n.y }}" r="18" />
+              <circle class="node-ring" cx="{{ n.x }}" cy="{{ n.y }}" r="{{ n.r + 5 }}" />
+              <circle class="node-core" cx="{{ n.x }}" cy="{{ n.y }}" r="{{ n.r }}" />
+              <text class="node-label" x="{{ n.lx }}" y="{{ n.ly }}" text-anchor="{{ n.anchor }}">#{{ n.number }}</text>
+            </a>
+          {%- endfor %}
+          </g>
+        </svg>
+      </div>
+
+      <div class="graph-inspector" aria-live="polite">
+        <div class="graph-inspector-main">
+          <span class="graph-inspector-num" data-inspector-num>#{{ firstNode.number }}</span>
+          <span class="graph-inspector-title" data-inspector-title>{{ firstNode.title }}</span>
+        </div>
+        <div class="graph-inspector-side">
+          <span class="graph-inspector-meta" data-inspector-meta>{{ firstNode.topic }} · {{ firstNode.degree }} {% if firstNode.degree == 1 %}link{% else %}links{% endif %}</span>
+          <a class="graph-inspector-link" data-inspector-link href="{{ firstNode.url }}">Open note <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <script type="application/json" data-graph-json>{{ g.nodes | json | safe }}</script>
+    </div>
+  </div>
+</section>
+{%- endif %}

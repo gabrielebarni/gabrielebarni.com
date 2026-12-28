@@ -2,8 +2,18 @@
 layout: layouts/base.njk
 permalink: /
 ---
+{%- from "lab-visuals.njk" import visual -%}
+{%- set latestNote = collections.notes[0] -%}
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
+    {%- if latestNote %}
+    <a class="latest-chip" href="{{ latestNote.url }}">
+      <span class="chip-tag">Latest</span>
+      <span class="chip-sep" aria-hidden="true">/</span>
+      <span class="chip-title">{% if latestNote.data.noteNumber %}#{{ latestNote.data.noteNumber }} · {% endif %}{{ latestNote.data.home_title or latestNote.data.title }}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    {%- endif %}
     <p class="kicker">{{ site.tagline }}</p>
     <h1 id="hero-title">{{ site.headline }}</h1>
     <div class="who">{% renderFile "./src/fragments/home-intro.md" %}</div>
@@ -15,37 +25,60 @@ permalink: /
   </div>
 </section>
 
+{% include "note-graph.njk" %}
+
 <section class="home-block" aria-labelledby="latest">
   <div class="wrap">
-    <h2 class="section-title" id="latest">Latest notes</h2>
-    <ul class="post-list">
+    <div class="section-head">
+      <h2 class="section-title" id="latest">Latest notes</h2>
+      <a class="section-link" href="/writing/">All {{ collections.notes.length }} notes <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <ul class="post-grid">
 {%- for n in collections.notes | limit(4) %}
-      <li>
-        <p class="meta">{% if n.data.noteNumber %}#{{ n.data.noteNumber }} · {% endif %}<time datetime="{{ n.date | isoDate }}">{{ n.date | readableDate }}</time> · {{ (n.data.tags | reject("equalto","notes") | first) | tagLabel }} · {{ n.data.readingMinutes }}&nbsp;min&nbsp;read</p>
+      <li class="card">
+        <p class="meta">{% if n.data.noteNumber %}<span class="card-num">#{{ n.data.noteNumber }}</span> · {% endif %}<time datetime="{{ n.date | isoDate }}">{{ n.date | readableDate }}</time> · {{ n.data.readingMinutes }}&nbsp;min</p>
         <h3><a href="{{ n.url }}">{{ n.data.home_title or n.data.title }}</a></h3>
-        <p>{{ n.data.summary }}</p>
+        <p class="card-summary">{{ n.data.summary }}</p>
+        <p class="card-foot">
+          <span class="card-topic">{{ (n.data.tags | reject("equalto","notes") | first) | tagLabel }}</span>
+          <span class="card-read" aria-hidden="true">Read →</span>
+        </p>
       </li>
 {%- endfor %}
     </ul>
-    <a class="more" href="/writing/">All writing →</a>
   </div>
 </section>
 
 <section class="lab-band" aria-labelledby="lab">
   <div class="wrap">
-    <h2 class="section-title" id="lab">From the lab</h2>
+    <div class="section-head">
+      <h2 class="section-title" id="lab">From the lab</h2>
+      <a class="section-link" href="/lab/">All lab projects <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
     <ul class="lab-list">
-      <li>
-        <strong><a href="/lab/meshtastic/">Meshtastic in Basel</a></strong>
-        <p>An off-grid backup radio for my family that turned into helping grow the Swiss LoRa mesh.</p>
+      <li class="lab-card">
+        {{ visual("meshtastic") }}
+        <div class="lab-card-body">
+          <strong><a href="/lab/meshtastic/">Meshtastic in Basel</a></strong>
+          <p>An off-grid backup radio for my family that turned into helping grow the Swiss LoRa mesh.</p>
+          <span class="lab-card-cta" aria-hidden="true">Read field notes →</span>
+        </div>
       </li>
-      <li>
-        <strong><a href="{{ site.reddit }}">r/risorseumane</a></strong>
-        <p>An Italian-language community for questions about HR, careers and working life.</p>
+      <li class="lab-card">
+        {{ visual("reddit") }}
+        <div class="lab-card-body">
+          <strong><a href="{{ site.reddit }}">r/risorseumane</a></strong>
+          <p>An Italian-language community for questions about HR, careers and working life.</p>
+          <span class="lab-card-cta" aria-hidden="true">Visit community ↗</span>
+        </div>
       </li>
-      <li>
-        <strong><a href="/lab/#lists">Three X lists</a></strong>
-        <p>Who’s worth reading on work and organizations, on AI, and on Basel.</p>
+      <li class="lab-card">
+        {{ visual("lists") }}
+        <div class="lab-card-body">
+          <strong><a href="/lab/#lists">Three X lists</a></strong>
+          <p>Who’s worth reading on work and organizations, on AI, and on Basel.</p>
+          <span class="lab-card-cta" aria-hidden="true">Explore lists →</span>
+        </div>
       </li>
     </ul>
   </div>
@@ -63,3 +96,4 @@ permalink: /
   if (to) location.replace(base + to.replace(/^\//, ""));
 })();
 </script>
+<script src="/assets/js/note-graph.js" defer></script>
